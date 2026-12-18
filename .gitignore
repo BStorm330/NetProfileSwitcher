@@ -1,0 +1,12 @@
+bin/
+obj/
+publish/
+artifacts/
+.vs/
+.vscode/
+*.user
+*.suo
+# Local profile data (never commit your real profiles)
+profiles.json
+settings.json
+*.log

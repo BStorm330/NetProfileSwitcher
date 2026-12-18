@@ -1,0 +1,37 @@
+name: Release
+
+# Push a tag like v1.0.1 and GitHub builds the exe and publishes a Release.
+# The app's "Check for updates" reads the latest Release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Work out version from tag
+        id: ver
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          "version=$($tag.TrimStart('v'))" >> $env:GITHUB_OUTPUT
+      - name: Test
+        run: dotnet test tests/NetProfileSwitcher.Tests -c Release
+      - name: Build portable exe
+        run: dotnet publish src/NetProfileSwitcher -c Release -o publish -p:Version=${{ steps.ver.outputs.version }}
+      - name: Create GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $hash = (Get-FileHash publish/NetProfileSwitcher.exe -Algorithm SHA256).Hash
+          $notes = "Download **NetProfileSwitcher.exe** below and run it. No install needed.`n`nSHA-256: ``$hash``"
+          gh release create "${{ github.ref_name }}" publish/NetProfileSwitcher.exe --title "NetProfile Switcher ${{ github.ref_name }}" --notes "$notes" --generate-notes

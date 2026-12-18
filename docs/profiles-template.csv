@@ -1,0 +1,4 @@
+Name,IpMode,IpAddress,SubnetMask,Gateway,DnsMode,DnsPrimary,DnsSecondary,Adapter,Notes
+Office DHCP,DHCP,,,,DHCP,,,Ethernet,Back to normal
+Direct to device,Static,192.168.1.50,255.255.255.0,,Static,,,Ethernet,No router: same subnet as the device
+Lab network,Static,10.0.0.25,/24,10.0.0.1,Static,10.0.0.1,8.8.8.8,,Applies to whichever adapter is selected

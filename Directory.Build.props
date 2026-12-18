@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <!-- Bump this for each release. The GitHub release tag should match: v1.0.0 -->
+    <Version>1.0.0</Version>
+    <Product>NetProfile Switcher</Product>
+    <Company>NetProfile Switcher</Company>
+    <Copyright>Copyright (c) 2026 BStorm330</Copyright>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+</Project>

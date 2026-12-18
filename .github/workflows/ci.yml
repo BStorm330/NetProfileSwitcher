@@ -1,0 +1,23 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Test
+        run: dotnet test tests/NetProfileSwitcher.Tests -c Release
+      - name: Build portable exe
+        run: dotnet publish src/NetProfileSwitcher -c Release -o publish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NetProfileSwitcher-exe
+          path: publish/NetProfileSwitcher.exe

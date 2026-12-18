@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NetProfileSwitcher/NetProfileSwitcher.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NetProfileSwitcher.Tests/NetProfileSwitcher.Tests.csproj" />
+  </Folder>
+</Solution>
